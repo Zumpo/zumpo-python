@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "zumpo"
+dynamic = ["version"]
+description = "Official Python client for the zumpo social publishing API"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = ["httpx>=0.27,<1"]
+keywords = ["zumpo", "social media", "api", "sdk", "scheduling", "publishing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://zumpo.io"
+Documentation = "https://docs.zumpo.io"
+Repository = "https://github.com/Zumpo/zumpo-python"
+Issues = "https://github.com/Zumpo/zumpo-python/issues"
+
+[tool.hatch.version]
+path = "src/zumpo/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zumpo"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/zumpo", "tests", "README.md", "LICENSE", "pyproject.toml"]
